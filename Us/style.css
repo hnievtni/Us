@@ -1,0 +1,1527 @@
+/* Reset and base styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Body */
+body {
+  background-color: #050114;
+  font-family: 'Press Start 2P', monospace;
+  color: #fff;
+  height: 100vh;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+@media (max-width: 768px) {
+  body {
+    width: 100vw;          
+    height: 100vh;        
+    margin: 0;
+    padding: 0 5vw;        
+    overflow-x: hidden;   
+    box-sizing: border-box;
+  }
+}
+
+/* Score */
+#score {
+  position: fixed;
+  top: 3vh;
+  left: 5vw;
+  display: flex;
+  align-items: center;
+  font-size: 1.5rem;
+  font-family: 'Press Start 2P', monospace;
+  z-index: 1000;
+}
+
+.score-heart {
+  width: 2.5vw;
+  margin-right: 1vw;
+  image-rendering: pixelated;
+}
+
+/* Ground */
+#ground {
+  background-image: url("images/ground-tile.png");
+  background-repeat: repeat;
+  background-size: auto 6vh;
+  height: 40vh;
+  width: 100%;
+  position: absolute;
+  bottom: 0;
+}
+
+/* Fade transition overlay */
+#transition-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: black;
+  opacity: 0;
+  z-index: 9999;
+  pointer-events: none;
+  transition: opacity 1.2s ease-in-out;
+}
+
+/* Speech bubble */
+#speech-bubble {
+  position: absolute;
+  top: 25vh; 
+  left: 17vw;
+  width: 15vw;
+  pointer-events: none;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  transition: opacity 0.3s ease;
+}
+
+#speech-bubble img {
+  width: 100%;
+  height: auto;
+}
+
+#speech-text {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: black;
+  font-size: 0.9rem;
+  font-weight: bold;
+  text-align: center;
+  width: 80%;
+  line-height: 1.2;
+}
+
+/* ---------------------------------------- Welcome ---------------------------------------- */
+
+/* Welcome screen */
+#welcome-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 10vh;
+}
+
+/* Character */
+#characters {
+  position: absolute;
+  bottom: 39vh;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 10vw;
+}
+
+.character {
+  width: 12vw;
+  image-rendering: pixelated;
+}
+
+/* Cat character */
+#cat-character {
+  position: absolute;
+  bottom: 40vh;
+  left: 87vw;
+}
+
+.cat {
+  width: 4vw;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+/* Heart */
+#heart {
+  width: 5vw;
+  position: absolute;
+  top: 36vh;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+/* Start button */
+#start-button {
+  position: absolute;
+  top: 45vh;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #ff3c3c;
+  color: white;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  padding: 1rem 2rem;
+  cursor: pointer;
+  border-radius: 2rem;
+  box-shadow: 0 0 0.5rem #ff3c3c;
+  transition: 0.3s;
+  z-index: 10;
+  pointer-events: auto;
+}
+
+/* Hover effect for start button */
+#start-button:hover {
+  background-color: #ff6666;
+  box-shadow: 0 0 0.75rem #ff6666;
+}
+
+/* Moon position */
+#yellow-moon {
+  position: absolute;
+  top: 10vh;
+  left: 7vw;
+  width: 6.5vw;
+  height: auto;
+  image-rendering: pixelated;
+  z-index: 1;
+}
+
+/* Star container */
+#stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60vh;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  z-index: -1;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+#black-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 1);
+  z-index: 9999;
+  pointer-events: none;
+
+  --radius: 200%;
+  
+  -webkit-mask-image: radial-gradient(circle at center, transparent var(--radius), black var(--radius));
+  mask-image: radial-gradient(circle at center, transparent var(--radius), black var(--radius));
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: cover;
+  mask-size: cover;
+}
+
+/* ---------------------------------------- Level 1 ---------------------------------------- */
+
+/* Level 1 scene */
+#level-1-scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #000;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Press Start 2P', monospace;
+  z-index: 100;
+  text-align: center;
+}
+
+#level-1-scene h1 {
+  font-size: 2.8rem;
+  margin-bottom: 2rem;
+}
+
+#level-1-scene p {
+  font-size: 2.0rem;
+  opacity: 0.8;
+}
+
+/* Level 1 screen */
+#level-1 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 10vh;
+}
+
+/* Character */
+#characters-1 {
+  position: absolute;
+  bottom: 39vh;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 10vw;
+}
+
+.character {
+  width: 12vw;
+  image-rendering: pixelated;
+}
+
+/* Character love eyes */
+#characters-love-eyes-1 {
+  position: absolute;
+  bottom: 39vh;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 10vw;
+}
+
+.character {
+  width: 12vw;
+  image-rendering: pixelated;
+}
+
+/* Cat character */
+#cat-character-1 {
+  position: absolute;
+  bottom: 40vh;
+  left: 87vw;
+}
+
+.cat {
+  width: 4vw;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+/* Star level 1 */
+#stars-1 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60vh;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star-1 {
+  position: absolute;
+  z-index: -1;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+/* Game instruction box level 1 */
+#game-instruction-box-1 {
+  position: absolute;
+  top: 6vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  z-index: 10;
+  pointer-events: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 3vw; 
+}
+
+#game-instruction-1 {
+  background-color: #ffffff;
+  color: #000000;
+  padding: 1rem 2rem;
+  border-radius: 0.95rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-align: center;
+  box-shadow: 0 0 0.625rem rgba(255, 255, 255, 0.2);
+  pointer-events: auto;
+}
+
+#heart-message {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+#feedback-message-1 {
+  color: white;
+  font-weight: bold;
+  font-size: 1.2rem;
+  transition: opacity 1s ease;
+}
+
+/* Boxes */
+#boxes-container {
+  position: absolute;
+  top: 37vh;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  z-index: 5;
+  gap: 0; 
+  pointer-events: auto;
+}
+
+.box {
+  width: 16vw;
+  height: 22vh;
+  margin: 0 0.2vw;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.box img {
+  width: 60%;
+  height: 60%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+/* Hidden heart */
+#hidden-heart {
+  position: absolute;
+  width: 4vw;
+  pointer-events: none;
+  transition: top 0.5s ease;
+  opacity: 0;
+  image-rendering: pixelated;
+  z-index: 20;
+}
+
+/* ---------------------------------------- Level 2 ---------------------------------------- */
+
+/* Level 2 scene */
+#level-2-scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #000;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Press Start 2P', monospace;
+  z-index: 100;
+  text-align: center;
+}
+
+#level-2-scene h1 {
+  font-size: 2.8rem;
+  margin-bottom: 2rem;
+}
+
+#level-2-scene p {
+  font-size: 2.0rem;
+  opacity: 0.8;
+}
+
+/* Level 2 screen */
+#level-2 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 10vh;
+}
+
+/* Character */
+#characters-2 {
+  position: absolute;
+  bottom: 39vh;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 10vw;
+}
+
+.character {
+  width: 12vw;
+  image-rendering: pixelated;
+}
+
+/* Character love eyes */
+#characters-love-eyes-2 {
+  position: absolute;
+  bottom: 39vh;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 10vw;
+}
+
+.character {
+  width: 12vw;
+  image-rendering: pixelated;
+}
+
+/* Cat character */
+#cat-character-2 {
+  position: absolute;
+  bottom: 40vh;
+  left: 87vw;
+}
+
+.cat {
+  width: 4vw;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+/* Snow */
+#snow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 15%;
+  height: 70vh;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.snow {
+  position: absolute;
+  z-index: -1;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+/* Snow trees */
+#snow-trees {
+  position: absolute;
+  bottom: 38vh;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 0;
+}
+
+.tree {
+  width: 28vw;
+  image-rendering: pixelated;
+}
+
+/* Snowman */
+#snowman-character {
+  position: absolute;
+  bottom: 40vh;
+  left: 43%;
+  width: 100%;
+}
+
+.snowman {
+  width: 13vw;
+  image-rendering: pixelated;
+}
+
+/* Game instruction box level 2 */
+#game-instruction-box-2 {
+  position: absolute;
+  top: 6vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  z-index: 10;
+  pointer-events: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 3vw; 
+}
+
+#game-instruction-2 {
+  background-color: #ffffff;
+  color: #000000;
+  padding: 1rem 2rem;
+  border-radius: 0.95rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-align: center;
+  box-shadow: 0 0 0.625rem rgba(255, 255, 255, 0.2);
+  pointer-events: auto;
+}
+
+#feedback-message-2 {
+  color: white;
+  font-weight: bold;
+  font-size: 1.2rem;
+  transition: opacity 1s ease;
+}
+
+/* Snowman parts */
+#snowman-parts {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.snowman-part {
+  position: absolute;
+  width: 8vw; 
+  top: -10vw;
+  left: 50%;
+  transform: translateX(-50%);
+  cursor: pointer;
+  image-rendering: pixelated;
+  pointer-events: auto;
+}
+
+.snowman-part:hover {
+  transform: translateX(-50%) scale(1.1); 
+}
+
+/* Initial vertical positions for each part */
+#head {
+  top: -10vw;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+#middle {
+  top: -10vw;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+#bottom {
+  top: -10vw;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* ---------------------------------------- Level 3 ---------------------------------------- */
+
+/* Level 3 scene */
+#level-3-scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #000;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Press Start 2P', monospace;
+  z-index: 100;
+  text-align: center;
+}
+
+#level-3-scene h1 {
+  font-size: 2.8rem;
+  margin-bottom: 2rem;
+}
+
+#level-3-scene p {
+  font-size: 2.0rem;
+  opacity: 0.8;
+}
+
+/* Level 3 screen */
+#level-3 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 10vh;
+}
+
+/* Character */
+#characters-3 {
+  position: absolute;
+  bottom: 39vh;
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 10vw;
+}
+
+.character {
+  width: 12vw;
+  image-rendering: pixelated;
+}
+
+/* Character love eyes */
+#characters-love-eyes-3 {
+  position: absolute;
+  bottom: 39vh;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 10vw;
+}
+
+.character {
+  width: 12vw;
+  image-rendering: pixelated;
+}
+
+/* Cat character */
+#cat-character-3 {
+  position: absolute;
+  bottom: 40vh;
+  left: 87vw;
+}
+
+.cat {
+  width: 4vw;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+/* Moon */
+#moon {
+  position: absolute;
+  top: 10vh;
+  left: 7vw;
+  width: 15vw;
+  height: auto;
+  image-rendering: pixelated;
+  z-index: 1;
+}
+
+/* Villa */
+#villa {
+  position: absolute;
+  bottom: 33vh;
+  right: 1vw;
+  width: 35vw;
+  height: auto;
+  image-rendering: pixelated;
+  z-index: 0;
+}
+
+/* Game instruction box level 3 */
+#game-instruction-box-3 {
+  position: absolute;
+  top: 6vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  z-index: 10;
+  pointer-events: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 3vw; 
+}
+
+#game-instruction-3 {
+  background-color: #ffffff;
+  color: #000000;
+  padding: 1rem 2rem;
+  border-radius: 0.95rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-align: center;
+  box-shadow: 0 0 0.625rem rgba(255, 255, 255, 0.2);
+  pointer-events: auto;
+}
+
+#feedback-message-3 {
+  color: white;
+  font-weight: bold;
+  font-size: 1.2rem;
+  transition: opacity 1s ease;
+}
+
+/* Cage + Cat inside cage */
+#cage-container {
+  position: fixed;
+  top: 25vh;
+  width: 7vw;
+  height: auto;
+  margin: 0 auto;
+}
+
+#cage {
+  position: relative;
+  width: 100%;
+  z-index: 2;
+}
+
+#trapped-cat {
+  position: absolute;
+  top: 35%;
+  left: 13%;
+  width: 5.5vw;
+  z-index: 1;
+}
+
+/* Player */
+#player {
+  position: fixed;
+  bottom: 39vh;    
+  left: 10vw;      
+  width: 12vw;
+  image-rendering: pixelated;
+  z-index: 10;
+  pointer-events: none;
+  transition: bottom 0.1s ease;
+}
+
+/* Jump button */
+#jump-button-wrapper {
+  position: fixed;
+  bottom: 28vh;
+  left: 47%;
+  width: 7vw;
+  height: auto;
+  z-index: 20;
+  user-select: none;
+}
+
+#jump-button {
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  cursor: pointer;
+  pointer-events: auto;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+#jump-button-pressed {
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  pointer-events: none; 
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: none;
+}
+
+/* Obstacle */
+#obstacle {
+position: fixed;
+  bottom: 39vh;
+  width: 10vw; 
+  height: auto;
+  image-rendering: pixelated;
+  z-index: 12;
+  left: 100vw;
+}
+
+/* ---------------------------------------- Level 4 ---------------------------------------- */
+
+/* Level 4 scene */
+#level-4-scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #000;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Press Start 2P', monospace;
+  z-index: 100;
+  text-align: center;
+}
+
+#level-4-scene h1 {
+  font-size: 2.8rem;
+  margin-bottom: 2rem;
+}
+
+#level-4-scene p {
+  font-size: 2.0rem;
+  opacity: 0.8;
+}
+
+/* Level 4 screen */
+#level-4 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 10vh;
+}
+
+/* Character */
+#characters-4 {
+  position: absolute;
+  bottom: 39vh;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 10vw;
+}
+
+.character {
+  width: 12vw;
+  image-rendering: pixelated;
+}
+
+/* Character love eyes */
+#characters-love-eyes-4 {
+  position: absolute;
+  bottom: 39vh;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 10vw;
+}
+
+.character {
+  width: 12vw;
+  image-rendering: pixelated;
+}
+
+/* Cat character */
+#cat-character-4 {
+  position: absolute;
+  bottom: 40vh;
+  left: 87vw;
+}
+
+.cat {
+  width: 4vw;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+/* Sea */
+#sea {
+  background-image: url("images/sea.png");
+  background-repeat: repeat;
+  background-size: auto 12vh;
+  height: 12vh;
+  width: 100%;
+  position: absolute;
+  bottom: 40vh;
+}
+
+/* Rock */
+#rock {
+  background-image: url("images/rock.png?v=2");
+  background-repeat: repeat;
+  background-size: auto 8vh;
+  height: 8vh;
+  width: 100%;
+  position: absolute;
+  bottom: 35vh;
+}
+
+/* Blue Moon */
+#blue-moon {
+  position: absolute;
+  top: 10vh;
+  right: 15vw;
+  width: 7vw;
+  height: auto;
+  image-rendering: pixelated;
+  z-index: 1;
+}
+
+/* Game instruction box level 4 */
+#game-instruction-box-4 {
+  position: absolute;
+  top: 6vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  z-index: 10;
+  pointer-events: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 3vw; 
+}
+
+#game-instruction-4 {
+  background-color: #ffffff;
+  color: #000000;
+  padding: 1rem 2rem;
+  border-radius: 0.95rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-align: center;
+  box-shadow: 0 0 0.625rem rgba(255, 255, 255, 0.2);
+  pointer-events: auto;
+}
+
+#feedback-message-4 {
+  color: white;
+  font-weight: bold;
+  font-size: 1.2rem;
+  transition: opacity 1s ease;
+}
+
+#light-switch-wrapper-4 {
+  position: fixed;
+  top: 25vh;
+  display: flex;
+  gap: 3vw;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 2vh;
+}
+
+.light-switch-pair {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lightbulb {
+  width: 5vw;
+  height: auto;
+  image-rendering: pixelated;
+  transition: filter 0.3s ease;
+  margin-bottom: 2vh;
+}
+
+.switch {
+  width: 1.5vw;
+  height: auto;
+  cursor: pointer;
+  image-rendering: pixelated;
+  transition: transform 0.2s ease;
+  pointer-events: auto;
+}
+
+.switch:hover {
+  transform: scale(1.1);
+}
+
+/* ---------------------------------------- Level 5 ---------------------------------------- */
+
+/* Level 5 scene */
+#level-5-scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #000;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Press Start 2P', monospace;
+  z-index: 100;
+  text-align: center;
+}
+
+#level-5-scene h1 {
+  font-size: 2.8rem;
+  margin-bottom: 2rem;
+}
+
+#level-5-scene p {
+  font-size: 2.0rem;
+  opacity: 0.8;
+}
+
+/* Level 5 screen */
+#level-5 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 10vh;
+}
+
+/* Character */
+#characters-5 {
+  position: absolute;
+  bottom: 39vh;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 10vw;
+}
+
+.character {
+  width: 12vw;
+  image-rendering: pixelated;
+}
+
+/* Character love eyes */
+#characters-love-eyes-5 {
+  position: absolute;
+  bottom: 39vh;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 10vw;
+}
+
+.character {
+  width: 12vw;
+  image-rendering: pixelated;
+}
+
+/* Cat character */
+#cat-character-5 {
+  position: absolute;
+  bottom: 40vh;
+  left: 87vw;
+}
+
+.cat {
+  width: 4vw;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+/* Road */
+#road {
+  background-image: url("images/road.png");
+  background-repeat: repeat;
+  background-size: auto 10vh;
+  height: 10vh;
+  width: 100%;
+  position: absolute;
+  bottom: 40vh;
+}
+
+/* Street lights */
+#street-lights {
+  position: absolute;
+  bottom: 40vh;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 5vw;
+}
+
+.street-light {
+  height: 33vh;
+  width: auto;
+  image-rendering: pixelated;
+}
+
+/* Game instruction box level 5 */
+#game-instruction-box-5 {
+  position: absolute;
+  top: 6vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  z-index: 10;
+  pointer-events: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 3vw; 
+}
+
+#game-instruction-5 {
+  background-color: #ffffff;
+  color: #000000;
+  padding: 1rem 2rem;
+  border-radius: 0.95rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-align: center;
+  box-shadow: 0 0 0.625rem rgba(255, 255, 255, 0.2);
+  pointer-events: auto;
+}
+
+#feedback-message-5 {
+  color: white;
+  font-weight: bold;
+  font-size: 1.2rem;
+  transition: opacity 1s ease;
+}
+
+.grid-container {
+  position: fixed;
+  top: 22vh;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1vw;
+  width: 17vw;
+  margin: auto auto auto auto;
+}
+
+.grid-cell {
+  height: 7.5vh;
+  width: 5vw;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.95rem;
+  border: 0.125rem solid white;
+  box-shadow: 0 0 0.25rem rgba(0,0,0,0.1);
+}
+
+.grid-cell img.number {
+  height: 5vh;
+  width: auto;
+  image-rendering: pixelated;
+  object-fit: contain;
+  border-radius: 0.5rem;
+  box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.2);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.code-display {
+  position: fixed;
+  top: 51.5vh;
+  font-family: 'Press Start 2P', monospace;
+  color: white;
+  background: #090222;
+  padding: 1rem 2rem;
+  border-radius: 1.25rem;
+  font-size: 1.2rem;
+  border: 0.125rem solid white;
+  width: fit-content;
+  white-space: pre;
+}
+
+/* ---------------------------------------- Level 6 ---------------------------------------- */
+
+/* Level 6 scene */
+#level-6-scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #000;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Press Start 2P', monospace;
+  z-index: 100;
+  text-align: center;
+}
+
+#level-6-scene h1 {
+  font-size: 2.8rem;
+  margin-bottom: 2rem;
+}
+
+#level-6-scene p {
+  font-size: 2.0rem;
+  opacity: 0.8;
+}
+
+/* Level 6 screen */
+#level-6 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  background: linear-gradient(to bottom,#1a0011,#4b0015,#a3001e,#ff6f3c,#ffd089);
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 10vh;
+}
+
+/* Character */
+#characters-6 {
+  position: absolute;
+  bottom: 39vh;
+  width: 30vw;
+  margin-left: center;
+  display: flex;
+  justify-content: space-evenly;
+  padding: 0 0;
+}
+
+.character {
+  width: 12vw;
+  image-rendering: pixelated;
+}
+
+/* Cat character */
+#cat-character-6 {
+  position: absolute;
+  bottom: 40vh;
+  display: flex;
+  margin-left: center;
+  justify-content: center;
+}
+
+.cat {
+  width: 4vw;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+/* Heart */
+#heart-6 {
+  width: 5vw;
+  position: absolute;
+  top: 36vh;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+/* Surface Left */
+#surface-tile-left {
+  background-image: url("images/surface-tile.png");
+  background-repeat: repeat;
+  background-size: 5vw 7.7vh;
+  height: 7.7vh ;
+  width: 38vw;
+  margin-left: left;
+  position: absolute;
+  bottom: 35vh;
+  left: 0;
+  gap: 0;
+}
+
+/* Surface Right */
+#surface-tile-right {
+  background-image: url("images/surface-tile.png");
+  background-repeat: repeat;
+  background-size: 5vw 7.7vh;
+  height: 7.7vh;
+  width: 38vw;
+  margin-right: right;
+  position: absolute;
+  bottom: 35vh;
+  right: 0;
+  gap: 0;
+}
+
+/* Ground Left */
+#ground-tile-left {
+  background-image: url("images/tile.png");
+  background-repeat: repeat;
+  background-size: 5vw 7.7vh;
+  height: 35vh ;
+  width: 35vw;
+  margin-left: left;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  gap: 0;
+}
+
+/* Ground Right */
+#ground-tile-right {
+  background-image: url("images/tile.png");
+  background-repeat: repeat;
+  background-size: 5vw 7.7vh;
+  height: 35vh;
+  width: 36vw;
+  margin-right: right;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  gap: 0;
+}
+
+/* Corner Left */
+#corner-tile-left {
+  background-image: url("images/corner-tile-right.png");
+  background-repeat: repeat;
+  background-size: 5vw 7vh;
+  height: 35vh ;
+  width: 5vw;
+  margin-left: left;
+  position: absolute;
+  bottom: 0;
+  left: 34vw;
+  gap: 0;
+}
+
+/* Corner Right */
+#corner-tile-right {
+  background-image: url("images/corner-tile-left.png");
+  background-repeat: repeat;
+  background-size: 5vw 7vh;
+  height: 35vh;
+  width: 5vw;
+  margin-right: right;
+  position: absolute;
+  bottom: 0;
+  right: 35vw;
+  gap: 0;
+}
+
+/* Bridge */
+#bridge {
+  position: absolute;
+  bottom: 35vh;
+  margin-left: center;
+  width: 35vw;
+  height: auto;
+  image-rendering: pixelated;
+  z-index: 1;
+}
+
+/* Tree */
+#tree {
+  position: absolute;
+  bottom: 37vh;
+  left: 0;
+  width: 36vw;
+  height: auto;
+  image-rendering: pixelated;
+  z-index: 1;
+}
+
+/* Moon position */
+#yellow-moon-6 {
+  position: absolute;
+  top: 8vh;
+  left: 4vw;
+  width: 6.5vw;
+  height: auto;
+  image-rendering: pixelated;
+  z-index: 1;
+}
+
+/* Flower 1 */
+#flower-1 {
+  position: absolute;
+  bottom: 38vh;
+  left: 22vw;
+  width: 5vw;
+  height: auto;
+  image-rendering: pixelated;
+  z-index: 1;
+}
+
+/* Flower 2 */
+#flower-2 {
+  position: absolute;
+  bottom: 38vh;
+  right: 23vw;
+  width: 10vw;
+  height: auto;
+  image-rendering: pixelated;
+  z-index: 1;
+}
+
+/* Firewood */
+#firewood {
+  position: absolute;
+  bottom: 38vh;
+  right: 8vw;
+  width: 11vw;
+  height: auto;
+  image-rendering: pixelated;
+  z-index: 1;
+}
+
+/* Campfire */
+#campfire {
+  position: absolute;
+  bottom: 38vh;
+  right: 8vw;
+  width: 11vw;
+  height: auto;
+  image-rendering: pixelated;
+  z-index: 1;
+}
+
+/* Dialogue Box */
+#dialogue-box {
+  position: absolute;
+  top: 10vh;
+  right: 5vw;
+  direction: rtl;
+  font-family: 'Vazirmatn', Tahoma, sans-serif;
+  color: white;
+  text-align: right;
+}
+
+.dialogue-line {
+  opacity: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  font-size: 1.4rem;
+  margin-bottom: 1.2rem;
+  border-right: 0.125rem solid white;
+  position: absolute;
+  right: 0;
+}
+
+#line-1 { top: 0; }
+#line-2 { top: 2.5rem; }
+#line-3 { top: 5rem; }
+#line-4 { top: 7.5rem; }
+
+@keyframes blink-cursor {
+  from, to { border-color: transparent; }
+  50% { border-color: white; }
+}
+
+.final-line {
+  position: absolute;
+  top: 12vh;
+  right: 8vw;
+  font-size: 1.8rem;
+  font-weight: bold;
+  opacity: 0;
+  color: white;
+  direction: rtl;
+  border-right: 0.125rem solid white;
+  white-space: nowrap;
+  overflow: hidden;
+}

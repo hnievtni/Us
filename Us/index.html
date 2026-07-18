@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png" type="image/png" />
+
+  <title>Us - Our Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Welcome screen -->
+  <div id="welcome-screen">
+    <div id="ground"></div>
+    <div id="stars"></div>
+    <img src="images/heart.png" alt="Heart" id="heart" />
+    <img src="images/yellow-half-moon.png" alt="Yellow Moon" id="yellow-moon" />
+
+    <button id="start-button">شروع</button>
+
+    <div id="characters">
+      <img src="images/parsa.png" alt="Parsa" class="character" id="parsa" />
+      <img src="images/hanie.png" alt="Hanie" class="character" id="hanie" />
+    </div>
+
+    <div id="cat-character">
+      <img src="images/cat.png" alt="Cat" class="cat" id="cat" />
+    </div>
+  </div>
+
+  <!-- Level 1 scene -->
+  <div id="level-1-scene" style="display: none;">
+    <h1>مرحله اول</h1>
+    <p>« آشنایی »</p>
+  </div>
+
+  <!-- Game screen for Level 1 -->
+  <div id="level-1" style="display: none;">
+    <div id="ground"></div>
+    <div id="stars-1"></div>
+    <img src="images/yellow-half-moon.png" alt="Yellow Moon" id="yellow-moon" />
+
+    <div id="characters-1">
+      <img src="images/parsa.png" class="character" id="parsa-1" alt="Parsa" />
+      <img src="images/hanie.png" class="character" id="hanie-1" alt="Hanie" />
+    </div>
+
+    <div id="characters-love-eyes-1" style="display:none;">
+      <img src="images/parsa.png" class="character" id="parsa-1" alt="Parsa" />
+      <img src="images/hanie-love-eyes.png" class="character" id="hanie-1" alt="Hanie"/>
+    </div>
+
+    <div id="cat-character-1">
+      <img src="images/cat.png" class="cat" id="cat" alt="Cat" />
+    </div>
+
+    <div id="game-instruction-box-1">
+      <h2 id="game-instruction-1">!قلب رو دنبال کن</h2>
+      <div id="feedback-message-1"></div>
+
+      <div id="boxes-container">
+        <div class="box" data-index="0"><img src="images/box.png" alt="Box 1"/></div>
+        <div class="box" data-index="1"><img src="images/box.png" alt="Box 2"/></div>
+        <div class="box" data-index="2"><img src="images/box.png" alt="Box 3"/></div>
+
+        <img src="images/heart.png" id="hidden-heart" />
+      </div>
+    </div>    
+
+  </div>
+
+  <!-- Level 2 announcement scene -->
+  <div id="level-2-scene" style="display: none;">
+    <h1>مرحله دوم</h1>
+    <p>« شب برفی »</p>
+  </div>
+
+  <!-- Game screen for Level 2 -->
+  <div id="level-2" style="display: none;">
+    <div id="ground"></div>
+    <div id="snow"></div>
+
+    <div id="snow-trees">
+      <img src="images/snow-tree.png" class="tree" id="tree-1" alt="Tree 1" />
+      <img src="images/snow-tree.png" class="tree" id="tree-2" alt="Tree 2" />
+    </div>
+
+    <div id="characters-2">
+      <img src="images/parsa.png" class="character" id="parsa-2" alt="Parsa" />
+      <img src="images/hanie.png" class="character" id="hanie-2" alt="Hanie" />
+    </div>
+
+    <div id="characters-love-eyes-2" style="display:none;">
+      <img src="images/parsa.png" class="character" id="parsa-2" alt="Parsa" />
+      <img src="images/hanie-love-eyes.png" class="character" id="hanie-2" alt="Hanie"/>
+    </div>
+
+    <div id="cat-character-2">
+      <img src="images/cat.png" class="cat" id="cat" alt="Cat" />
+    </div>  
+
+    <div id="snowman-character">
+      <img src="images/snowman.png" class="snowman" id="snowman" alt="Snowman" style="display: none;"/>
+    </div>  
+
+    <div id="game-instruction-box-2">
+      <h2 id="game-instruction-2">!آدم برفی رو درست کن</h2>
+      <div id="feedback-message-2"></div>
+
+      <div id="snowman-parts">
+      <img src="images/snowman-head.png" class="snowman-part" id="head" alt="Head" />
+      <img src="images/snowman-middle.png" class="snowman-part" id="middle" alt="Middle" />
+      <img src="images/snowman-bottom.png" class="snowman-part" id="bottom" alt="Bottom" />
+      </div>
+
+    </div>    
+  </div>
+
+  <!-- Level 3 announcement scene -->
+  <div id="level-3-scene" style="display: none;">
+    <h1>مرحله سوم</h1>
+    <p>« خونه کاغذی »</p>
+  </div>
+
+  <!-- Game screen for Level 3 -->
+  <div id="level-3" style="display: none;">
+    <div id="ground"></div>
+    <img src="images/moon.png" alt="Moon" id="moon" />
+    <img src="images/villa.png" class="villa" id="villa" alt="Villa" />
+
+    <div id="characters-3">
+      <img src="images/hanie.png" class="character" id="hanie-3" alt="Hanie" />
+    </div>
+
+    <div id="characters-love-eyes-3" style="display:none;">
+      <img src="images/parsa.png" class="character" id="parsa-3" alt="Parsa" />
+      <img src="images/hanie-love-eyes.png" class="character" id="hanie-3" alt="Hanie"/>
+    </div>
+
+    <div id="cat-character-3" style="display: none;">
+      <img src="images/cat.png" class="cat" id="cat" alt="Cat" />
+    </div>   
+
+    <div id="game-instruction-box-3">
+      <h2 id="game-instruction-3">!بی‌دندون رو نجات بده</h2>
+      <div id="feedback-message-3"></div>
+
+      <div id="cage-container">
+        <img src="images/cage.png" id="cage" alt="Cage" />
+        <img src="images/cat.png" id="trapped-cat" alt="Trapped Cat" />
+      </div>
+
+      <img src="images/parsa.png" class="character" id="player" alt="Parsa"/>
+
+      <img src="images/obstacle.png" class="obstacle" alt="Obstacle" style="display: none;" />
+
+      <div id="jump-button-wrapper">
+        <img src="images/jump-button.png" id="jump-button" alt="Jump Button" />
+        <img src="images/jump-button-pressed.png" id="jump-button-pressed" alt="Jump Button Pressed" />
+      </div>
+
+    </div>    
+  </div>
+
+  <!-- Level 4 announcement scene -->
+  <div id="level-4-scene" style="display: none;">
+    <h1>مرحله چهارم</h1>
+    <p>« سنگ‌های اسکله »</p>
+  </div>
+
+  <!-- Game screen for Level 4 -->
+  <div id="level-4" style="display: none;">
+    <div id="ground"></div>
+    <div id="sea"></div>
+    <div id="rock"></div>
+    <img src="images/blue-moon.png" alt="Blue Moon" id="blue-moon" />
+
+    <div id="characters-4">
+      <img src="images/parsa.png" class="character" id="parsa-4" alt="Parsa" />
+      <img src="images/hanie.png" class="character" id="hanie-4" alt="Hanie" />
+    </div>
+
+    <div id="characters-love-eyes-4" style="display:none;">
+      <img src="images/parsa.png" class="character" id="parsa-4" alt="Parsa" />
+      <img src="images/hanie-love-eyes.png" class="character" id="hanie-4" alt="Hanie"/>
+    </div>
+
+    <div id="cat-character-4">
+      <img src="images/cat.png" class="cat" id="cat" alt="Cat" />
+    </div>   
+
+    <div id="game-instruction-box-4">
+      <h2 id="game-instruction-4">!ترتیب رو رعایت کن</h2>
+      <div id="feedback-message-4"></div>
+
+      <div id="light-switch-wrapper-4">
+        <div class="light-switch-pair">
+          <img src="images/off-lightbulb.png" class="lightbulb" id="lightbulb-1" />
+          <img src="images/off-switch.png" class="switch" id="switch-1" />
+        </div>
+        <div class="light-switch-pair">
+          <img src="images/off-lightbulb.png" class="lightbulb" id="lightbulb-2" />
+          <img src="images/off-switch.png" class="switch" id="switch-2" />
+        </div>
+        <div class="light-switch-pair">
+          <img src="images/off-lightbulb.png" class="lightbulb" id="lightbulb-3" />
+          <img src="images/off-switch.png" class="switch" id="switch-3" />
+        </div>
+        <div class="light-switch-pair">
+          <img src="images/off-lightbulb.png" class="lightbulb" id="lightbulb-4" />
+          <img src="images/off-switch.png" class="switch" id="switch-4" />
+        </div>
+        <div class="light-switch-pair">
+          <img src="images/off-lightbulb.png" class="lightbulb" id="lightbulb-5" />
+          <img src="images/off-switch.png" class="switch" id="switch-5" />
+        </div>
+      </div>
+
+    </div>    
+  </div>
+
+  <!-- Level 5 announcement scene -->
+  <div id="level-5-scene" style="display: none;">
+    <h1>مرحله پنجم</h1>
+    <p>« حرف دل »</p>
+  </div>
+
+  <!-- Game screen for Level 5 -->
+  <div id="level-5" style="display: none;">
+    <div id="ground"></div>
+    <div id="road"></div>
+
+    <div id="street-lights">
+      <img src="images/street-light-left.png" class="street-light" id="street-light-left" alt="Street Light Left" />
+      <img src="images/street-light-right.png" class="street-light" id="street-light-right" alt="Street Light Right" />
+    </div>
+
+    <div id="characters-5">
+      <img src="images/parsa.png" class="character" id="parsa-5" alt="Parsa" />
+      <img src="images/hanie.png" class="character" id="hanie-5" alt="Hanie" />
+    </div>
+
+    <div id="characters-love-eyes-5" style="display:none;">
+      <img src="images/parsa.png" class="character" id="parsa-5" alt="Parsa" />
+      <img src="images/hanie-love-eyes.png" class="character" id="hanie-5" alt="Hanie"/>
+    </div>
+
+    <div id="cat-character-5">
+      <img src="images/cat.png" class="cat" id="cat" alt="Cat" />
+    </div>   
+
+    <div id="game-instruction-box-5">
+      <h2 id="game-instruction-5">!تاریخ درست رو انتخاب کن</h2>
+      <div id="feedback-message-5"></div>
+
+      <div id="number-grid" class="grid-container"></div>
+      <div id="code-display" class="code-display">---- / -- / --</div>
+      
+    </div>    
+  </div>
+
+    <!-- Level 6 announcement scene -->
+  <div id="level-6-scene" style="display: none;">
+    <h1>مرحله ششم</h1>
+    <p>« آغاز بی‌پایان »</p>
+  </div>
+
+  <!-- Game screen for Level 6 -->
+  <div id="level-6" style="display: none;">
+    <div id="surface-tile-left"></div>
+    <div id="surface-tile-right"></div>
+
+    <div id="ground-tile-right"></div>
+    <div id="ground-tile-left"></div>
+
+    <div id="corner-tile-right"></div>
+    <div id="corner-tile-left"></div>
+
+    <img src="images/bridge.png" class="bridge" id="bridge" alt="Bridge" />
+    <img src="images/heart.png" alt="Heart" id="heart-6" />
+
+    <img src="images/yellow-half-moon.png" alt="Yellow Moon" id="yellow-moon-6" />
+    <img src="images/tree.png" alt="Tree" id="tree" />
+
+    <img src="images/flower-1.png" alt="Flower 1" id="flower-1" />
+    <img src="images/flower-2.png" alt="Flower 2" id="flower-2" />
+
+    <img src="images/firewood.png" alt="Firewood" id="firewood" />
+    <img src="images/campfire.png" alt="Campfire" id="campfire" />
+
+    <div id="characters-6">
+      <img src="images/parsa.png" class="character" id="parsa-6" alt="Parsa" />
+      <img src="images/hanie.png" class="character" id="hanie-6" alt="Hanie" />
+    </div>
+
+    <div id="cat-character-6">
+      <img src="images/cat.png" class="cat" id="cat" alt="Cat" />
+    </div>   
+
+    <div id="dialogue-box">
+      <p class="dialogue-line" id="line-1"></p>
+      <p class="dialogue-line" id="line-2"></p>
+      <p class="dialogue-line" id="line-3"></p>
+      <p class="dialogue-line" id="line-4"></p>
+      <p class="final-line" id="final-line"></p>
+    </div>
+  </div>
+
+  <!-- Global score box -->
+  <div id="score" style="display: none;">
+    <img src="images/heart.png" alt="Heart" class="score-heart" />
+    <span id="score-count">0</span>
+  </div>
+
+  <!-- Speech bubble -->
+  <div id="speech-bubble" style="display: none;">
+    <img src="images/speech-bubble.png" alt="Speech Bubble" />
+    <div id="speech-text">...</div>
+  </div>
+
+  <!-- Our Song -->
+  <audio id="background-music" src="music/تو تاریکی - او و دوستانش.mp3" loop></audio>
+  
+  <!-- Transition Overlay -->
+  <div id="transition-overlay"></div>
+
+  <!-- ‌Black Overlay -->
+  <div id="black-overlay" style="display: none;"></div>
+
+  <script src="script.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/service-worker.js')
+          .then(reg => console.log('Service Worker registered.', reg))
+          .catch(err => console.log('Service Worker registration failed:', err));
+      });
+    }
+  </script>
+
+</body>
+</html>
